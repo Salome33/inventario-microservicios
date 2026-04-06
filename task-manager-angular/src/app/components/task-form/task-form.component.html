@@ -1,0 +1,35 @@
+<form class="form-grid" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <label for="title">Titulo</label>
+    <input id="title" type="text" formControlName="title" placeholder="Ej. Terminar maqueta">
+    <small *ngIf="form.controls.title.touched && form.controls.title.invalid">
+      El titulo es obligatorio.
+    </small>
+  </div>
+
+  <div class="field">
+    <label for="priority">Prioridad</label>
+    <select id="priority" formControlName="priority">
+      <option *ngFor="let item of priorities" [value]="item.value">{{ item.label }}</option>
+    </select>
+  </div>
+
+  <div class="field full">
+    <label for="description">Descripcion</label>
+    <textarea id="description" formControlName="description" placeholder="Describe la tarea"></textarea>
+  </div>
+
+  <div class="actions full">
+    <button class="btn btn-primary" type="submit">
+      {{ editingTask ? 'Guardar cambios' : 'Crear tarea' }}
+    </button>
+
+    <button
+      *ngIf="editingTask"
+      class="btn btn-secondary"
+      type="button"
+      (click)="cancelEdit.emit()">
+      Cancelar edicion
+    </button>
+  </div>
+</form>

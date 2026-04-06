@@ -1,0 +1,42 @@
+<div class="filter-grid">
+  <div class="field">
+    <label for="search">Buscar</label>
+    <input
+      id="search"
+      type="text"
+      [ngModel]="filters.search"
+      (ngModelChange)="update('search', $event)"
+      placeholder="Buscar por titulo o descripcion">
+  </div>
+
+  <div class="field">
+    <label for="status">Estado</label>
+    <select
+      id="status"
+      [ngModel]="filters.status"
+      (ngModelChange)="update('status', $event)">
+      <option value="all">Todas</option>
+      <option value="pending">Pendientes</option>
+      <option value="completed">Completadas</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="priorityFilter">Prioridad</label>
+    <select
+      id="priorityFilter"
+      [ngModel]="filters.priority"
+      (ngModelChange)="update('priority', $event)">
+      <option value="all">Todas</option>
+      <option value="high">Alta</option>
+      <option value="medium">Media</option>
+      <option value="low">Baja</option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-secondary" type="button" (click)="clearCompleted.emit()">
+      Eliminar completadas
+    </button>
+  </div>
+</div>

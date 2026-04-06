@@ -1,0 +1,37 @@
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h2,
+p {
+  margin-top: 0;
+}
+
+.stats-copy {
+  color: var(--muted);
+}
+
+.stats-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  min-width: 120px;
+  flex: 1;
+  background: var(--surface-strong);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(36, 27, 16, 0.08);
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1.8rem;
+}
